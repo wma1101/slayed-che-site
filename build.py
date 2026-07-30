@@ -89,12 +89,15 @@ def rows(items):
     for it in items:
         note = f'<p class="svc-note">{html.escape(it["note"])}</p>' if it.get('note') else ''
         dur = f'<span class="svc-dur">{html.escape(it["duration"])}</span>' if it.get('duration') else ''
+        aid = it.get('acuityId')
+        book = (f'<a class="svc-book" href="book.html?appointmentType={aid}">Book</a>'
+                if aid else '')
         out.append(f'''        <li class="svc" data-name="{html.escape(it['name'].lower())}">
           <div class="svc-main">
             <h4 class="svc-name">{html.escape(it['name'])}</h4>
             {note}
           </div>
-          <div class="svc-meta">{dur}<span class="svc-price">{money(it['price'])}</span></div>
+          <div class="svc-meta">{dur}<span class="svc-price">{money(it['price'])}</span>{book}</div>
         </li>''')
     return "\n".join(out)
 
@@ -300,6 +303,13 @@ img {{ max-width:100%; display:block; }}
 .svc-name {{ font-family:var(--body); font-size:1.02rem; font-weight:600; }}
 .svc-note {{ color:var(--fg-2); font-size:.87rem; max-width:54ch; }}
 .svc-meta {{ display:flex; align-items:baseline; gap:1rem; flex:none; text-align:right; }}
+.svc-book {{
+  font-size:.78rem; font-weight:600; letter-spacing:.04em; text-transform:uppercase;
+  text-decoration:none; color:var(--accent); border:1px solid var(--line);
+  padding:.35rem .7rem; border-radius:999px; white-space:nowrap;
+  transition:background .16s, color .16s, border-color .16s;
+}}
+.svc-book:hover {{ background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }}
 .svc-dur {{ color:var(--fg-3); font-size:.8rem; font-variant-numeric:tabular-nums; white-space:nowrap; }}
 .svc-price {{ font-family:var(--display); font-weight:600; font-size:1.45rem; color:var(--accent);
   font-variant-numeric:tabular-nums; min-width:3.6ch; }}
@@ -358,7 +368,7 @@ footer small {{ font-size:.82rem; }}
       <span><i class="dot"></i>Travel available</span>
     </div>
     <div class="cta-row">
-      <a class="btn btn-1" href="{BOOK}" target="_blank" rel="noopener">Book an appointment</a>
+      <a class="btn btn-1" href="book.html">Book an appointment</a>
       <a class="btn btn-2" href="#menu">See prices</a>
       <a class="btn btn-2" href="{IG}" target="_blank" rel="noopener">@{IG_HANDLE}</a>
     </div>
@@ -440,7 +450,7 @@ footer small {{ font-size:.82rem; }}
       <p class="eyebrow">The studio</p>
       <h2>Come see me</h2>
       <p>A private studio in Silver Spring. One client at a time, so the chair is yours for the whole appointment.</p>
-      <p style="margin-top:1.5rem"><a class="btn btn-1" href="{BOOK}" target="_blank" rel="noopener">Book an appointment</a></p>
+      <p style="margin-top:1.5rem"><a class="btn btn-1" href="book.html">Book an appointment</a></p>
     </div>
     <dl class="info">
       <dt>Address</dt><dd>{ADDR}</dd>
@@ -459,7 +469,7 @@ footer small {{ font-size:.82rem; }}
   </div>
 </footer>
 
-<div class="book-bar"><a class="btn btn-1" href="{BOOK}" target="_blank" rel="noopener">Book an appointment</a></div>
+<div class="book-bar"><a class="btn btn-1" href="book.html">Book an appointment</a></div>
 
 <script>
 (function () {{
@@ -539,5 +549,82 @@ footer small {{ font-size:.82rem; }}
 '''
 
 io.open('index.html', 'w', encoding='utf-8').write(HTML)
+
+# Share the exact stylesheet with book.html so the two pages cannot drift.
+CSS = HTML.split('<style>', 1)[1].split('</style>', 1)[0]
 print(f"wrote index.html {len(HTML)} bytes | {total} services | "
       f"{len(D['gallery'])} gallery slots | photos embedded: {n_photos or 'none yet (placeholders)'}")
+
+# ── booking page ──────────────────────────────────────────────────────────
+# Built from Acuity's supported embed path, which needs no API key, no server
+# and no CORS. Constraints below are not stylistic — each one comes from
+# reading embed.js and Acuity's own help docs:
+#
+#  * The <script> MUST come after the <iframe>. embed.js is a bare IIFE that
+#    scans document.getElementsByTagName("iframe") exactly once at parse time.
+#    There is no MutationObserver, no DOMContentLoaded — an iframe that does
+#    not exist yet is never wired up and never auto-resizes.
+#  * No fixed height and no scrolling wrapper on the iframe. embed.js applies
+#    `height:Npx !important` from the child's `sizing:N` postMessage; Acuity
+#    documents that a frame shorter than the scheduler causes booking glitches
+#    on phones. Let the frame grow and the PAGE scroll.
+#  * src uses the canonical slayedche.as.me URL. The owner=17179667 form works
+#    but 302-redirects, costing a hop.
+#  * embed.js copies appointmentType (and name/email/phone/datetime) from THIS
+#    page's query string onto the iframe src, which is what makes the
+#    per-service "Book" links open on the right service.
+BOOK_HTML = f'''<title>Book an appointment — Slayed Che</title>
+<meta name="description" content="Book braids, locs or a protective style with Slayed Che in Silver Spring, Maryland.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+{CSS}
+.bookwrap {{ padding:clamp(2rem,5vw,3rem) 0 4rem; }}
+.bookbar {{
+  display:flex; flex-wrap:wrap; gap:1rem; align-items:baseline;
+  justify-content:space-between; margin-bottom:1.5rem;
+}}
+.back {{ font-size:.85rem; color:var(--fg-2); text-decoration:none; }}
+.back:hover {{ color:var(--accent); }}
+.sched {{
+  width:100%; border:0; display:block; min-height:820px;
+  background:var(--surface); border-radius:14px;
+}}
+.fallback {{ margin-top:1.25rem; font-size:.88rem; color:var(--fg-2); }}
+</style>
+
+<header class="hero">
+  <div class="wrap hero-in" style="padding-block:clamp(2.25rem,6vw,3.5rem);gap:1rem">
+    <p class="eyebrow">Slayed Che</p>
+    <h1 style="font-size:clamp(2.2rem,6vw,3.4rem);max-width:18ch">Book an appointment</h1>
+    <p class="hero-sub" style="font-size:1.05rem">Pick your style, then a day and time that works.</p>
+  </div>
+</header>
+
+<main class="wrap bookwrap">
+  <div class="bookbar">
+    <a class="back" href="./">&larr; Back to prices</a>
+    <span style="font-size:.85rem;color:var(--fg-3)">{ADDR}</span>
+  </div>
+
+  <iframe
+    class="sched"
+    title="Booking calendar for Slayed Che"
+    src="https://slayedche.as.me/schedule/ad5aad20"
+    frameBorder="0"></iframe>
+  <script src="https://embed.acuityscheduling.com/js/embed.js" type="text/javascript"></script>
+
+  <p class="fallback">
+    Calendar not loading? <a href="{BOOK}" target="_blank" rel="noopener">Open the booking page directly</a>.
+  </p>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span class="foot-name">Slayed Che</span>
+    <small>{ADDR} &nbsp;·&nbsp; <a href="{IG}" target="_blank" rel="noopener">@{IG_HANDLE}</a></small>
+  </div>
+</footer>
+'''
+
+io.open('book.html', 'w', encoding='utf-8').write(BOOK_HTML)
+print(f"wrote book.html {len(BOOK_HTML)} bytes")

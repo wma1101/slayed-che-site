@@ -10,154 +10,176 @@
      "price": 200.0,
      "duration": "5 hr",
      "minutes": 300,
-     "note": "Feed-in cornrows. Text your hair color when you book."
+     "note": "Feed-in cornrows. Text your hair color when you book.",
+     "acuityId": 9098584
     },
     {
      "name": "Faux Locs",
      "price": 200.0,
      "duration": "3 hr 20 min",
      "minutes": 200,
-     "note": ""
+     "note": "",
+     "acuityId": 11507651
     },
     {
      "name": "Bohemian Knotless Braids",
      "price": 200.0,
      "duration": "5 hr",
      "minutes": 300,
-     "note": "Text your hair color when you book. Add extra length below if you need it."
+     "note": "Text your hair color when you book. Add extra length below if you need it.",
+     "acuityId": 11507708
     },
     {
      "name": "Feedins in the Front Singles in the Back",
      "price": 200.0,
      "duration": "5 hr",
      "minutes": 300,
-     "note": "Text your hair color when you book."
+     "note": "Text your hair color when you book.",
+     "acuityId": 11541746
     },
     {
      "name": "Invisible Locs",
      "price": 200.0,
      "duration": "5 hr",
      "minutes": 300,
-     "note": ""
+     "note": "",
+     "acuityId": 42600425
     },
     {
      "name": "Knotless Twist aka Island Twist",
      "price": 200.0,
      "duration": "5 hr",
      "minutes": 300,
-     "note": ""
+     "note": "",
+     "acuityId": 42600473
     },
     {
      "name": "Lemonade Braids with Knotless in the Back",
      "price": 200.0,
      "duration": "5 hr",
      "minutes": 300,
-     "note": ""
+     "note": "",
+     "acuityId": 83530953
     },
     {
      "name": "Knotless Braids Smedium",
      "price": 190.0,
      "duration": "4 hr",
      "minutes": 240,
-     "note": ""
+     "note": "",
+     "acuityId": 45652986
     },
     {
      "name": "Braids over Locs",
      "price": 185.0,
      "duration": "5 hr",
      "minutes": 300,
-     "note": ""
+     "note": "",
+     "acuityId": 15628158
     },
     {
      "name": "Knotless Braids-medium",
      "price": 180.0,
      "duration": "5 hr",
      "minutes": 300,
-     "note": "Text your hair color when you book. Add extra length below if you need it."
+     "note": "Text your hair color when you book. Add extra length below if you need it.",
+     "acuityId": 9104155
     },
     {
      "name": "Large Knotless Braids",
      "price": 170.0,
      "duration": "3 hr",
      "minutes": 180,
-     "note": "Text your hair color when you book. Add extra length below if you need it."
+     "note": "Text your hair color when you book. Add extra length below if you need it.",
+     "acuityId": 11507007
     },
     {
      "name": "Feedings in the Front Weave in the Back",
      "price": 160.0,
      "duration": "4 hr 10 min",
      "minutes": 250,
-     "note": ""
+     "note": "",
+     "acuityId": 49249664
     },
     {
      "name": "Lemonade Braids",
      "price": 140.0,
      "duration": "3 hr",
      "minutes": 180,
-     "note": "Text your hair color when you book."
+     "note": "Text your hair color when you book.",
+     "acuityId": 9101836
     },
     {
      "name": "Half Up Half Down",
      "price": 100.0,
      "duration": "5 hr",
      "minutes": 300,
-     "note": ""
+     "note": "",
+     "acuityId": 11583798
     },
     {
      "name": "Two Braids with Curls",
      "price": 90.0,
      "duration": "1 hr",
      "minutes": 60,
-     "note": "Bring 1 pack of Xpression and 2 packs of weave."
+     "note": "Bring 1 pack of Xpression and 2 packs of weave.",
+     "acuityId": 15913613
     },
     {
      "name": "Two Feedins",
      "price": 80.0,
      "duration": "30 min",
      "minutes": 30,
-     "note": "Text your hair color when you book."
+     "note": "Text your hair color when you book.",
+     "acuityId": 15913592
     },
     {
      "name": "Male Braids Uptop",
      "price": 70.0,
      "duration": "1 hr",
      "minutes": 60,
-     "note": "For men who want braids before a cut. Price varies with the design."
+     "note": "For men who want braids before a cut. Price varies with the design.",
+     "acuityId": 11507345
     },
     {
      "name": "Male Invisible Locs",
      "price": 70.0,
      "duration": "2 hr",
      "minutes": 120,
-     "note": ""
+     "note": "",
+     "acuityId": 45653021
     },
     {
      "name": "Braids for Wig",
      "price": 60.0,
      "duration": "45 min",
      "minutes": 45,
-     "note": "Simple straight-backs, ready for a wig."
+     "note": "Simple straight-backs, ready for a wig.",
+     "acuityId": 84972635
     },
     {
      "name": "Ponytail with Weave",
      "price": 50.0,
      "duration": "30 min",
      "minutes": 30,
-     "note": ""
+     "note": "",
+     "acuityId": 33870530
     },
     {
      "name": "Male Two Braids",
      "price": 30.0,
      "duration": "30 min",
      "minutes": 30,
-     "note": ""
+     "note": "",
+     "acuityId": 19344861
     },
     {
      "name": "Feedins 5- 10",
      "price": 10.0,
      "duration": "1 hr 30 min",
      "minutes": 90,
-     "note": "$10 per braid, so the total varies with how many you want. Text your hair color when you book."
+     "note": "$10 per braid, so the total varies with how many you want. Text your hair color when you book.",
+     "acuityId": 9104179
     }
    ],
    "color": "#B7A6EB"
@@ -172,49 +194,56 @@
      "price": 300.0,
      "duration": "8 hr",
      "minutes": 480,
-     "note": ""
+     "note": "",
+     "acuityId": 33870499
     },
     {
      "name": "Starter Locs with Needle",
      "price": 200.0,
      "duration": "2 hr",
      "minutes": 120,
-     "note": ""
+     "note": "",
+     "acuityId": 15627648
     },
     {
      "name": "Dreads Two Strand Twist",
      "price": 105.0,
      "duration": "1 hr 30 min",
      "minutes": 90,
-     "note": ""
+     "note": "",
+     "acuityId": 11507090
     },
     {
      "name": "Locs Retwist and Style",
      "price": 105.0,
      "duration": "2 hr",
      "minutes": 120,
-     "note": ""
+     "note": "",
+     "acuityId": 41132817
     },
     {
      "name": "Starter Locs Comb Twist- for Whole Head",
      "price": 100.0,
      "duration": "1 hr 40 min",
      "minutes": 100,
-     "note": ""
+     "note": "",
+     "acuityId": 15627618
     },
     {
      "name": "Natural Twist",
      "price": 70.0,
      "duration": "2 hr",
      "minutes": 120,
-     "note": ""
+     "note": "",
+     "acuityId": 11521751
     },
     {
      "name": "Locs Retwist",
      "price": 70.0,
      "duration": "2 hr",
      "minutes": 120,
-     "note": ""
+     "note": "",
+     "acuityId": 41132758
     }
    ],
    "color": "#B6291F"
@@ -229,42 +258,48 @@
      "price": 100.0,
      "duration": "5 hr",
      "minutes": 300,
-     "note": "Medium or large knotless."
+     "note": "Medium or large knotless.",
+     "acuityId": 15914089
     },
     {
      "name": "Kids Hair Style with Braiding Hair",
      "price": 100.0,
      "duration": "3 hr 20 min",
      "minutes": 200,
-     "note": "Styles using braiding hair. Feed-ins or fulani braids."
+     "note": "Styles using braiding hair. Feed-ins or fulani braids.",
+     "acuityId": 15914116
     },
     {
      "name": "Kids Cornrow Styles",
      "price": 80.0,
      "duration": "2 hr",
      "minutes": 120,
-     "note": "Simple cornrow style, no added hair."
+     "note": "Simple cornrow style, no added hair.",
+     "acuityId": 11508388
     },
     {
      "name": "Kid Locs Retwist and Style",
      "price": 80.0,
      "duration": "2 hr",
      "minutes": 120,
-     "note": ""
+     "note": "",
+     "acuityId": 42599108
     },
     {
      "name": "Kids Starter Locs",
      "price": 80.0,
      "duration": "2 hr",
      "minutes": 120,
-     "note": ""
+     "note": "",
+     "acuityId": 42599175
     },
     {
      "name": "Kids Locs",
      "price": 70.0,
      "duration": "1 hr 30 min",
      "minutes": 90,
-     "note": ""
+     "note": "",
+     "acuityId": 15627582
     }
    ],
    "color": "#3DBE8B"
@@ -279,21 +314,24 @@
      "price": 40.0,
      "duration": "45 min",
      "minutes": 45,
-     "note": "Removal of an existing style."
+     "note": "Removal of an existing style.",
+     "acuityId": 84327430
     },
     {
      "name": "ACV Rinse",
      "price": 30.0,
      "duration": "30 min",
      "minutes": 30,
-     "note": ""
+     "note": "",
+     "acuityId": 15854601
     },
     {
      "name": "Deep Conditioner Treatment",
      "price": 25.0,
      "duration": "30 min",
      "minutes": 30,
-     "note": ""
+     "note": "",
+     "acuityId": 11521815
     }
    ],
    "color": "#FCE77B"

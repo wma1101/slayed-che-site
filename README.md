@@ -4,7 +4,8 @@ Concept site to show the stylist. **Live preview:**
 https://claude.ai/code/artifact/4e13d427-b1fb-4d9d-b49b-4d38c4c742e2
 
 ```
-index.html          the site (single file, no dependencies, opens anywhere)
+index.html          the price list / home page
+book.html           the booking page, with her Acuity scheduler embedded
 data.json           every service, add-on, colour and gallery slot
 build.py            regenerates index.html from data.json
 photos/             drop her photos here, the build picks them up
@@ -113,13 +114,58 @@ posts.
 - Mobile gets a sticky "Book an appointment" bar. Most of her traffic will be
   on a phone from Instagram.
 
-## Next, when you're ready for the backend
+## Acuity connection — done, and why it is built this way
 
-The Acuity link already works, so the honest options are:
+`book.html` embeds her live scheduler. **No API key, no server, no plan
+upgrade**, and it cannot go stale: Acuity server-renders her whole catalogue on
+every request, so anything she edits there appears immediately.
 
-1. **Leave booking with Acuity** (recommended to start). Embed her scheduler in
-   a `/book` page so clients never visibly leave the site. Zero migration risk.
-2. **Acuity API** for a native booking flow on the site. Needs her API
-   credentials; availability, deposits and reminders stay in Acuity.
-3. **Replace Acuity** — only worth it if she is paying for it and wants out.
-   Much larger job: calendar, payments, reminders, no-show handling.
+Each service row on the price list links to `book.html?appointmentType=<id>`
+with her real Acuity id, and embed.js copies that param onto the iframe, so the
+scheduler opens on that exact service.
+
+Four constraints in `book.html` are load-bearing. They come from reading
+`embed.js` and Acuity's help docs, not from taste — do not "tidy" them away:
+
+1. **The `<script>` must come after the `<iframe>`.** embed.js is a bare IIFE
+   that scans `document.getElementsByTagName("iframe")` once at parse time.
+   No MutationObserver, no DOMContentLoaded. An iframe injected later (a modal,
+   a tab, lazy-loading) is never registered and never auto-resizes.
+2. **No fixed height, no scrolling wrapper.** The child posts `sizing:N` and
+   embed.js applies `height:Npx !important`. Acuity documents that a frame
+   shorter than the scheduler causes booking glitches on phones. `min-height`
+   only, and let the page scroll.
+3. **Canonical `slayedche.as.me` src.** The `owner=17179667` form works but
+   302-redirects, costing a hop.
+4. **If a sticky top header is ever added**, put `data-offset-top="<px>"` on the
+   iframe. embed.js subtracts it from every auto-scroll, otherwise each step of
+   the booking flow scrolls the scheduler under the header. This attribute is
+   not in Acuity's public docs — it is only visible in the script source.
+
+### Why not the REST API
+Acuity's own docs rule it out for a static site, in writing: *"You must make API
+requests from your own or an external server... Acuity does not support cross
+origin requests as client side requests expose any authentication that you're
+using."* Confirmed empirically — the API returns 401 with zero
+`Access-Control-*` headers, and the CORS preflight fails too, so the browser
+aborts before the request is even sent.
+
+It is also gated and dangerous:
+
+- **API access requires the Premium plan** ($49/mo annual). Check what she is
+  on; Starter and Standard do not expose a key at all.
+- **The key is account-wide and unscoped.** It can read every client's name,
+  email and phone, read all appointments, and cancel or reschedule them. There
+  is no read-only variant. Shipping it in client-side JS publishes it.
+- **The API cannot take a deposit anyway** — payment endpoints are read-only,
+  and `POST /appointments` accepts no card or payment token.
+
+So a native on-site booking flow would need a small server (a Vercel or
+Cloudflare function holding the key), and would still hand payment back to
+Acuity. That is a real project, and it buys very little over the embed.
+
+### Prefill links, for Instagram campaigns
+Her scheduler accepts `firstName`, `lastName`, `email`, `phone`,
+`appointmentType`, `datetime`, `certificate` and `field:<id>` as query params,
+and embed.js forwards them from the parent page. So a story link like
+`book.html?appointmentType=9104155` opens straight into knotless braids.
