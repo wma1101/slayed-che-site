@@ -1,0 +1,350 @@
+{
+ "categories": [
+  {
+   "key": "protective styles",
+   "label": "Protective Styles",
+   "blurb": "Braids, twists and locs that protect your natural hair while it grows.",
+   "items": [
+    {
+     "name": "Ponytail",
+     "price": 200.0,
+     "duration": "5 hr",
+     "minutes": 300,
+     "note": "Feed-in cornrows. Text your hair color when you book."
+    },
+    {
+     "name": "Faux Locs",
+     "price": 200.0,
+     "duration": "3 hr 20 min",
+     "minutes": 200,
+     "note": ""
+    },
+    {
+     "name": "Bohemian Knotless Braids",
+     "price": 200.0,
+     "duration": "5 hr",
+     "minutes": 300,
+     "note": "Text your hair color when you book. Add extra length below if you need it."
+    },
+    {
+     "name": "Feedins in the Front Singles in the Back",
+     "price": 200.0,
+     "duration": "5 hr",
+     "minutes": 300,
+     "note": "Text your hair color when you book."
+    },
+    {
+     "name": "Invisible Locs",
+     "price": 200.0,
+     "duration": "5 hr",
+     "minutes": 300,
+     "note": ""
+    },
+    {
+     "name": "Knotless Twist aka Island Twist",
+     "price": 200.0,
+     "duration": "5 hr",
+     "minutes": 300,
+     "note": ""
+    },
+    {
+     "name": "Lemonade Braids with Knotless in the Back",
+     "price": 200.0,
+     "duration": "5 hr",
+     "minutes": 300,
+     "note": ""
+    },
+    {
+     "name": "Knotless Braids Smedium",
+     "price": 190.0,
+     "duration": "4 hr",
+     "minutes": 240,
+     "note": ""
+    },
+    {
+     "name": "Braids over Locs",
+     "price": 185.0,
+     "duration": "5 hr",
+     "minutes": 300,
+     "note": ""
+    },
+    {
+     "name": "Knotless Braids-medium",
+     "price": 180.0,
+     "duration": "5 hr",
+     "minutes": 300,
+     "note": "Text your hair color when you book. Add extra length below if you need it."
+    },
+    {
+     "name": "Large Knotless Braids",
+     "price": 170.0,
+     "duration": "3 hr",
+     "minutes": 180,
+     "note": "Text your hair color when you book. Add extra length below if you need it."
+    },
+    {
+     "name": "Feedings in the Front Weave in the Back",
+     "price": 160.0,
+     "duration": "4 hr 10 min",
+     "minutes": 250,
+     "note": ""
+    },
+    {
+     "name": "Lemonade Braids",
+     "price": 140.0,
+     "duration": "3 hr",
+     "minutes": 180,
+     "note": "Text your hair color when you book."
+    },
+    {
+     "name": "Half Up Half Down",
+     "price": 100.0,
+     "duration": "5 hr",
+     "minutes": 300,
+     "note": ""
+    },
+    {
+     "name": "Two Braids with Curls",
+     "price": 90.0,
+     "duration": "1 hr",
+     "minutes": 60,
+     "note": "Bring 1 pack of Xpression and 2 packs of weave."
+    },
+    {
+     "name": "Two Feedins",
+     "price": 80.0,
+     "duration": "30 min",
+     "minutes": 30,
+     "note": "Text your hair color when you book."
+    },
+    {
+     "name": "Male Braids Uptop",
+     "price": 70.0,
+     "duration": "1 hr",
+     "minutes": 60,
+     "note": "For men who want braids before a cut. Price varies with the design."
+    },
+    {
+     "name": "Male Invisible Locs",
+     "price": 70.0,
+     "duration": "2 hr",
+     "minutes": 120,
+     "note": ""
+    },
+    {
+     "name": "Braids for Wig",
+     "price": 60.0,
+     "duration": "45 min",
+     "minutes": 45,
+     "note": "Simple straight-backs, ready for a wig."
+    },
+    {
+     "name": "Ponytail with Weave",
+     "price": 50.0,
+     "duration": "30 min",
+     "minutes": 30,
+     "note": ""
+    },
+    {
+     "name": "Male Two Braids",
+     "price": 30.0,
+     "duration": "30 min",
+     "minutes": 30,
+     "note": ""
+    },
+    {
+     "name": "Feedins 5- 10",
+     "price": 10.0,
+     "duration": "1 hr 30 min",
+     "minutes": 90,
+     "note": "$10 per braid, so the total varies with how many you want. Text your hair color when you book."
+    }
+   ]
+  },
+  {
+   "key": "natural locs",
+   "label": "Natural Locs",
+   "blurb": "Starter locs, retwists and extensions, installed and maintained with care.",
+   "items": [
+    {
+     "name": "Loc Extentions- Whole Head",
+     "price": 300.0,
+     "duration": "8 hr",
+     "minutes": 480,
+     "note": ""
+    },
+    {
+     "name": "Starter Locs with Needle",
+     "price": 200.0,
+     "duration": "2 hr",
+     "minutes": 120,
+     "note": ""
+    },
+    {
+     "name": "Dreads Two Strand Twist",
+     "price": 105.0,
+     "duration": "1 hr 30 min",
+     "minutes": 90,
+     "note": ""
+    },
+    {
+     "name": "Locs Retwist and Style",
+     "price": 105.0,
+     "duration": "2 hr",
+     "minutes": 120,
+     "note": ""
+    },
+    {
+     "name": "Starter Locs Comb Twist- for Whole Head",
+     "price": 100.0,
+     "duration": "1 hr 40 min",
+     "minutes": 100,
+     "note": ""
+    },
+    {
+     "name": "Natural Twist",
+     "price": 70.0,
+     "duration": "2 hr",
+     "minutes": 120,
+     "note": ""
+    },
+    {
+     "name": "Locs Retwist",
+     "price": 70.0,
+     "duration": "2 hr",
+     "minutes": 120,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "key": "kids styles",
+   "label": "Kids Styles",
+   "blurb": "Gentle, patient styling for little ones. Comfortable start to finish.",
+   "items": [
+    {
+     "name": "Kid Knotless Braids",
+     "price": 100.0,
+     "duration": "5 hr",
+     "minutes": 300,
+     "note": "Medium or large knotless."
+    },
+    {
+     "name": "Kids Hair Style with Braiding Hair",
+     "price": 100.0,
+     "duration": "3 hr 20 min",
+     "minutes": 200,
+     "note": "Styles using braiding hair. Feed-ins or fulani braids."
+    },
+    {
+     "name": "Kids Cornrow Styles",
+     "price": 80.0,
+     "duration": "2 hr",
+     "minutes": 120,
+     "note": "Simple cornrow style, no added hair."
+    },
+    {
+     "name": "Kid Locs Retwist and Style",
+     "price": 80.0,
+     "duration": "2 hr",
+     "minutes": 120,
+     "note": ""
+    },
+    {
+     "name": "Kids Starter Locs",
+     "price": 80.0,
+     "duration": "2 hr",
+     "minutes": 120,
+     "note": ""
+    },
+    {
+     "name": "Kids Locs",
+     "price": 70.0,
+     "duration": "1 hr 30 min",
+     "minutes": 90,
+     "note": ""
+    }
+   ]
+  },
+  {
+   "key": "treatments",
+   "label": "Treatments & Care",
+   "blurb": "Wash days, rinses and take downs to keep your scalp and hair healthy.",
+   "items": [
+    {
+     "name": "Take Down",
+     "price": 40.0,
+     "duration": "45 min",
+     "minutes": 45,
+     "note": "Removal of an existing style."
+    },
+    {
+     "name": "ACV Rinse",
+     "price": 30.0,
+     "duration": "30 min",
+     "minutes": 30,
+     "note": ""
+    },
+    {
+     "name": "Deep Conditioner Treatment",
+     "price": 25.0,
+     "duration": "30 min",
+     "minutes": 30,
+     "note": ""
+    }
+   ]
+  }
+ ],
+ "addons": [
+  {
+   "name": "Wash and blow dry",
+   "price": 25,
+   "duration": ""
+  },
+  {
+   "name": "Deep conditioner treatment",
+   "price": 25,
+   "duration": "30 min"
+  },
+  {
+   "name": "ACV rinse",
+   "price": 25,
+   "duration": "30 min"
+  },
+  {
+   "name": "Trim",
+   "price": 10,
+   "duration": "10 min"
+  },
+  {
+   "name": "Color on locs only",
+   "price": 30,
+   "duration": "1 hr"
+  },
+  {
+   "name": "Longer length \u2014 butt length",
+   "price": 40,
+   "duration": "1 hr"
+  },
+  {
+   "name": "Longer length \u2014 thigh length",
+   "price": 60,
+   "duration": "1 hr"
+  },
+  {
+   "name": "Longer length \u2014 knee length",
+   "price": 80,
+   "duration": "1 hr"
+  },
+  {
+   "name": "Same day appointment",
+   "price": 65,
+   "duration": ""
+  },
+  {
+   "name": "Travel to you",
+   "price": 50,
+   "duration": "30 min"
+  }
+ ]
+}
