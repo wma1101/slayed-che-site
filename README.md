@@ -4,9 +4,11 @@ Concept site to show the stylist. **Live preview:**
 https://claude.ai/code/artifact/4e13d427-b1fb-4d9d-b49b-4d38c4c742e2
 
 ```
-index.html    the site (single file, no build step, no dependencies)
-data.json     every service and add-on
-build.py      regenerates index.html from data.json
+index.html          the site (single file, no dependencies, opens anywhere)
+data.json           every service, add-on, colour and gallery slot
+build.py            regenerates index.html from data.json
+fonts/*.b64         Halant, embedded (see "Typeface" below)
+tools/fetch-font.sh re-downloads the font if Google bumps its version
 ```
 
 Open `index.html` in a browser. To change a price, edit `data.json` and run
@@ -40,9 +42,7 @@ Two edits worth knowing about:
 
 ## What is a placeholder — confirm with her before this goes live
 
-- **No photos.** I have none of her work and won't fabricate any. The design is
-  built to carry itself without them, but real photos of her braids and locs
-  would lift it a lot. Drop them in and I'll wire up a gallery.
+- **No photos.** See "Adding photos" below — the gallery is built and waiting.
 - **"A deposit holds the chair."** Acuity has `paymentRequired: true` on her
   services, so a deposit *is* required — but the amount and the refund rule are
   not published on the booking page. Get her exact policy.
@@ -54,14 +54,45 @@ Two edits worth knowing about:
 - **No phone, email or socials** are exposed in the Acuity data. Worth adding —
   an Instagram feed especially, for this kind of business.
 
+## Adding photos
+
+Her Acuity page has **no images at all** — every one of the 38 services has an
+empty `image` field, and there is no logo or header photo. So there was nothing
+of hers to pull in. Nothing on the site is stock: on a stylist's site every
+photo reads as *her work*, and braid quality is exactly what a client is
+judging, so a stock shot would be a false claim about what they will get.
+
+The gallery is built and waiting. Each slot names a real style from her menu, so
+she knows which shots to take. To fill one, drop the image in the project and
+set its `src` in `data.json`:
+
+```json
+{"style":"Loc extensions","cat":"natural locs","src":"photos/loc-extensions.jpg"}
+```
+
+Then `python3 build.py`. A slot with a `src` renders the photo; a slot without
+one keeps the styled placeholder, so it can be done a few at a time.
+
+Best single move: ask her for her Instagram handle. That is already her
+portfolio, and it likely fills the whole gallery at once.
+
 ## Design notes
 
-- Deep aubergine ground with brass accents, taken from the gold cuffs and beads
-  that show up in loc and braid work. Deliberately not the cream-and-terracotta
-  look that most generated salon pages land on.
-- Type is Didot/Bodoni for display against Avenir for body — a fashion-editorial
-  pairing that ships with macOS and iOS, so there is no webfont to load and no
-  silent fallback on her phone.
+- **The palette is hers, not mine.** She colour-codes her four categories in
+  Acuity, and those exact values are used here: lavender `#B7A6EB` for
+  protective styles, red `#B6291F` for natural locs, green `#3DBE8B` for kids
+  styles, yellow `#FCE77B` for treatments. Lavender carries 23 of her 38
+  services, so it leads as the brand accent; the other three stay as category
+  markers on the section rules and filter dots, meaning exactly what they mean
+  in her calendar. The violet-black ground was chosen to make that lavender
+  work.
+- **Typeface is hers too.** Acuity is set to Halant, so the site uses Halant.
+
+### Why the font is embedded as base64
+Acuity loads Halant from Google Fonts. The preview host blocks external font
+CDNs, and a blocked webfont does not error — it silently falls back to
+something else, so the page would look right on my machine and wrong on her
+phone. Both weights are inlined instead (10.7 KB each, latin subset).
 - Light and dark themes are both designed; it follows the phone's setting.
 - The hero animation is three strands crossing over one another, the way a braid
   is actually built. It stops for `prefers-reduced-motion` and when the tab is

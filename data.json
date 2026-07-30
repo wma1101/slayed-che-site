@@ -159,7 +159,8 @@
      "minutes": 90,
      "note": "$10 per braid, so the total varies with how many you want. Text your hair color when you book."
     }
-   ]
+   ],
+   "color": "#B7A6EB"
   },
   {
    "key": "natural locs",
@@ -215,7 +216,8 @@
      "minutes": 120,
      "note": ""
     }
-   ]
+   ],
+   "color": "#B6291F"
   },
   {
    "key": "kids styles",
@@ -264,7 +266,8 @@
      "minutes": 90,
      "note": ""
     }
-   ]
+   ],
+   "color": "#3DBE8B"
   },
   {
    "key": "treatments",
@@ -292,7 +295,8 @@
      "minutes": 30,
      "note": ""
     }
-   ]
+   ],
+   "color": "#FCE77B"
   }
  ],
  "addons": [
@@ -345,6 +349,48 @@
    "name": "Travel to you",
    "price": 50,
    "duration": "30 min"
+  }
+ ],
+ "gallery": [
+  {
+   "style": "Loc extensions",
+   "cat": "natural locs",
+   "src": ""
+  },
+  {
+   "style": "Knotless braids, medium",
+   "cat": "protective styles",
+   "src": ""
+  },
+  {
+   "style": "Bohemian knotless braids",
+   "cat": "protective styles",
+   "src": ""
+  },
+  {
+   "style": "Faux locs",
+   "cat": "protective styles",
+   "src": ""
+  },
+  {
+   "style": "Lemonade braids",
+   "cat": "protective styles",
+   "src": ""
+  },
+  {
+   "style": "Starter locs with needle",
+   "cat": "natural locs",
+   "src": ""
+  },
+  {
+   "style": "Locs retwist and style",
+   "cat": "natural locs",
+   "src": ""
+  },
+  {
+   "style": "Kid knotless braids",
+   "cat": "kids styles",
+   "src": ""
   }
  ]
 }
