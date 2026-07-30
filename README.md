@@ -7,7 +7,8 @@ https://claude.ai/code/artifact/4e13d427-b1fb-4d9d-b49b-4d38c4c742e2
 index.html          the site (single file, no dependencies, opens anywhere)
 data.json           every service, add-on, colour and gallery slot
 build.py            regenerates index.html from data.json
-fonts/*.b64         Halant, embedded (see "Typeface" below)
+photos/             drop her photos here, the build picks them up
+fonts/*.b64         Halant, embedded (see design notes)
 tools/fetch-font.sh re-downloads the font if Google bumps its version
 ```
 
@@ -56,25 +57,35 @@ Two edits worth knowing about:
 
 ## Adding photos
 
-Her Acuity page has **no images at all** — every one of the 38 services has an
-empty `image` field, and there is no logo or header photo. So there was nothing
-of hers to pull in. Nothing on the site is stock: on a stylist's site every
-photo reads as *her work*, and braid quality is exactly what a client is
-judging, so a stock shot would be a false claim about what they will get.
+**Drop files in `photos/` and run `python3 build.py`.** That is the whole
+process — no JSON editing. Name a file after a style and it lands in that slot
+(`knotless-braids-medium.jpg`); anything unnamed fills remaining slots in order,
+so dumping in 8 photos also works. Slots without a photo keep their styled
+placeholder, so it can be done a few at a time. See `photos/README.md`.
 
-The gallery is built and waiting. Each slot names a real style from her menu, so
-she knows which shots to take. To fill one, drop the image in the project and
-set its `src` in `data.json`:
+Photos are embedded into `index.html` as data URIs rather than linked, so the
+page stays a single file that works from disk, over email, or on a host that
+blocks external images. Resize before dropping them in — roughly 1200px on the
+long edge, under 300 KB each.
 
-```json
-{"style":"Loc extensions","cat":"natural locs","src":"photos/loc-extensions.jpg"}
-```
+### Why the photos have to be supplied by hand
 
-Then `python3 build.py`. A slot with a `src` renders the photo; a slot without
-one keeps the styled placeholder, so it can be done a few at a time.
+Two sources were tried and neither can provide them:
 
-Best single move: ask her for her Instagram handle. That is already her
-portfolio, and it likely fills the whole gallery at once.
+1. **Acuity has no images at all.** All 38 services have an empty `image`
+   field, and there is no logo or header photo.
+2. **Instagram cannot be read.** `@iamslayedche` is linked from the site, but
+   Instagram serves a JS shell with no profile data, no `og:` tags and no media
+   URLs to anything not logged in. Even with URLs it would not help: Instagram
+   CDN links are signed and expire, and the preview host blocks external
+   images, so the gallery would break.
+
+**Nothing on the site is stock.** On a stylist's site every photo reads as *her
+work*, and braid quality is exactly what a client is judging, so a stock shot
+would be a false claim about what they will get.
+
+The practical route is her camera roll, or screenshots from her own Instagram
+posts.
 
 ## Design notes
 

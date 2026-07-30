@@ -11,12 +11,64 @@ embedded as a base64 woff2 rather than linked, because the preview host blocks
 external font CDNs and a linked font would silently fall back to something else
 on her phone. Regenerate the .b64 files with tools/fetch-font.sh if needed.
 """
-import json, io, html, os
+import json, io, html, os, re, base64, mimetypes
 
 D = json.load(io.open('data.json', encoding='utf-8'))
 BOOK = "https://slayedche.as.me/schedule/ad5aad20"
+IG_HANDLE = "iamslayedche"
+IG = f"https://www.instagram.com/{IG_HANDLE}"
 ADDR = "13824 Outlet Dr, Silver Spring, MD 20904"
 HERE = os.path.dirname(os.path.abspath(__file__))
+PHOTOS = os.path.join(HERE, 'photos')
+EXT = ('.jpg', '.jpeg', '.png', '.webp')
+
+
+def norm(s):
+    """Loose key so 'Knotless braids, medium' matches 'knotless_braids-MEDIUM.jpg'."""
+    return re.sub(r'[^a-z0-9]', '', s.lower())
+
+
+def inline(path):
+    """Photos are embedded, not linked. The page has to survive being opened
+    from disk, emailed, or published to a host that blocks external images, and
+    a relative src breaks in all three."""
+    mime = mimetypes.guess_type(path)[0] or 'image/jpeg'
+    with open(path, 'rb') as f:
+        return f"data:{mime};base64,{base64.b64encode(f.read()).decode()}"
+
+
+def attach_photos(gallery):
+    """Match files in photos/ to gallery slots by name, then fill what's left
+    alphabetically, so dropping in 8 unnamed photos still works."""
+    if not os.path.isdir(PHOTOS):
+        return 0
+    files = sorted(f for f in os.listdir(PHOTOS)
+                   if f.lower().endswith(EXT) and not f.startswith('.'))
+    if not files:
+        return 0
+    taken, used = {}, set()
+    for slot in gallery:
+        key = norm(slot['style'])
+        for f in files:
+            if f in used:
+                continue
+            stem = norm(os.path.splitext(f)[0])
+            if stem and (stem in key or key in stem):
+                taken[id(slot)] = f
+                used.add(f)
+                break
+    spare = [f for f in files if f not in used]
+    for slot in gallery:
+        if id(slot) not in taken and spare:
+            taken[id(slot)] = spare.pop(0)
+    for slot in gallery:
+        f = taken.get(id(slot))
+        if f:
+            slot['src'] = inline(os.path.join(PHOTOS, f))
+    return len(taken)
+
+
+n_photos = attach_photos(D['gallery'])
 
 
 def font(weight):
@@ -71,7 +123,8 @@ for c in D['categories']:
 tiles = []
 for g in D['gallery']:
     if g.get('src'):
-        inner = (f'<img src="{html.escape(g["src"])}" alt="{html.escape(g["style"])} by Slayed Che" loading="lazy">')
+        inner = (f'<img src="{g["src"]}" alt="{html.escape(g["style"])} by Slayed Che" loading="lazy">'
+                 f'<figcaption class="shot-cap">{html.escape(g["style"])}</figcaption>')
         cls = 'shot has-img'
     else:
         inner = ('<span class="shot-mark" aria-hidden="true"></span>'
@@ -204,6 +257,11 @@ img {{ max-width:100%; display:block; }}
   border:1.5px solid color-mix(in srgb, var(--cat) 70%, transparent);
   background:color-mix(in srgb, var(--cat) 18%, transparent);
 }}
+.shot-cap {{
+  position:absolute; left:0; right:0; bottom:0; padding:.85rem .9rem .7rem;
+  font-size:.78rem; color:#fff; letter-spacing:.01em;
+  background:linear-gradient(to top, rgba(20,16,30,.82), transparent);
+}}
 .shot-label {{
   font-size:.82rem; color:var(--fg-2); text-align:center;
   padding-inline:1rem; letter-spacing:.01em;
@@ -302,6 +360,7 @@ footer small {{ font-size:.82rem; }}
     <div class="cta-row">
       <a class="btn btn-1" href="{BOOK}" target="_blank" rel="noopener">Book an appointment</a>
       <a class="btn btn-2" href="#menu">See prices</a>
+      <a class="btn btn-2" href="{IG}" target="_blank" rel="noopener">@{IG_HANDLE}</a>
     </div>
   </div>
 </header>
@@ -388,6 +447,7 @@ footer small {{ font-size:.82rem; }}
       <dt>Booking</dt><dd>Online, any time</dd>
       <dt>Deposit</dt><dd>Required to hold your chair</dd>
       <dt>Travel</dt><dd>Available for $50</dd>
+      <dt>Instagram</dt><dd><a href="{IG}" target="_blank" rel="noopener">@{IG_HANDLE}</a></dd>
     </dl>
   </div>
 </section>
@@ -395,7 +455,7 @@ footer small {{ font-size:.82rem; }}
 <footer>
   <div class="wrap foot-in">
     <span class="foot-name">Slayed Che</span>
-    <small>{ADDR}</small>
+    <small>{ADDR} &nbsp;·&nbsp; <a href="{IG}" target="_blank" rel="noopener">@{IG_HANDLE}</a></small>
   </div>
 </footer>
 
@@ -480,4 +540,4 @@ footer small {{ font-size:.82rem; }}
 
 io.open('index.html', 'w', encoding='utf-8').write(HTML)
 print(f"wrote index.html {len(HTML)} bytes | {total} services | "
-      f"{len(D['gallery'])} gallery slots | photos: {'yes' if have_photos else 'placeholders'}")
+      f"{len(D['gallery'])} gallery slots | photos embedded: {n_photos or 'none yet (placeholders)'}")
