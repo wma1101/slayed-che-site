@@ -88,11 +88,10 @@ portfolio, and it likely fills the whole gallery at once.
   work.
 - **Typeface is hers too.** Acuity is set to Halant, so the site uses Halant.
 
-### Why the font is embedded as base64
-Acuity loads Halant from Google Fonts. The preview host blocks external font
-CDNs, and a blocked webfont does not error — it silently falls back to
-something else, so the page would look right on my machine and wrong on her
-phone. Both weights are inlined instead (10.7 KB each, latin subset).
+  Acuity loads it from Google Fonts; here it is embedded as base64 instead
+  (10.7 KB per weight, latin subset). A blocked webfont does not error, it
+  silently falls back — so linking it would have looked correct on my machine
+  and wrong on her phone.
 - Light and dark themes are both designed; it follows the phone's setting.
 - The hero animation is three strands crossing over one another, the way a braid
   is actually built. It stops for `prefers-reduced-motion` and when the tab is
